@@ -1,0 +1,310 @@
+# Tela de Login #
+<LoginWindow>:
+    name: "login"
+    email: email
+    password: password
+
+    FloatLayout:
+        # Título
+        Label:
+            text: "Olá, Mundo! Esse é um Projeto com Interface Gráfica Utilizando Kivy. "
+            size_hint: 0.5, 0.2
+            pos_hint: {"center_x": 0.5, "top": 0.95}
+            halign: "center"
+            valign: "middle"
+            text_size: self.size
+            font_size: 26
+
+        # Email
+        Label:
+            text: "Email: "
+            pos_hint: {"x": 0.18, "top": 0.7}
+            size_hint: 0.35, 0.06
+            font_size: 22
+
+        TextInput:
+            id: email
+            pos_hint: {"x": 0.3 , "top": 0.62}
+            size_hint: 0.4, 0.06
+            multiline: False
+            font_size: 20
+
+        # Password
+        Label:
+            text: "Senha: "
+            pos_hint: {"x": 0.18, "top": 0.54}
+            size_hint: 0.35, 0.06
+            font_size: 22
+
+        TextInput:
+            id: password
+            pos_hint: {"x": 0.3, "top": 0.48}
+            size_hint: 0.4, 0.06
+            multiline: False
+            password: True
+            font_size: 20
+
+        # Botões
+        Button:
+            text: "Login"
+            pos_hint: {"x": 0.3, "y": 0.22}
+            size_hint: 0.4, 0.1
+            font_size: 22
+            on_release:
+                root.manager.transition.direction = "left"
+                root.loginBtn()
+
+        Button:
+            text: "Não tem uma conta? Crie uma!"
+            pos_hint: {"x": 0.3, "y": 0.10}
+            size_hint: 0.4, 0.1
+            font_size: 22
+            on_release:
+                root.manager.transition.direction = "left"
+                root.createBtn()
+
+# Tela para criação de contas #
+<CreateAccountWindow>:
+    name: "create"
+    namee: namee
+    email: email
+    password: passw
+
+    FloatLayout:
+        # Título
+        Label:
+            text: "Criar conta"
+            size_hint: 0.5, 0.2
+            pos_hint: {"center_x": 0.5, "top": 1}
+            halign: "center"
+            valign: "middle"
+            text_size: self.size
+            font_size: 30
+
+        # Name
+        Label:
+            text: "Nome: "
+            size_hint: 0.5, 0.06
+            pos_hint: {"x": 0, "top": 0.8}
+            font_size: 22
+
+        TextInput:
+            id: namee
+            hint_text: "Digite seu nome"
+            pos_hint: {"x": 0.18, "top": 0.72}
+            size_hint: 0.7, 0.06
+            multiline: False
+            font_size: 20
+
+        # Email
+        Label:
+            text: "Email: "
+            size_hint: 0.5, 0.06
+            pos_hint: {"x": 0, "top": 0.64}
+            font_size: 22
+
+        TextInput:
+            id: email
+            hint_text: "Digite seu email"
+            pos_hint: {"x": 0.18, "top": 0.56}
+            size_hint: 0.7, 0.06
+            multiline: False
+            font_size: 20
+
+        # Password
+        Label:
+            text: "Senha: "
+            size_hint: 0.5, 0.06
+            pos_hint: {"x": 0, "top": 0.48}
+            font_size: 22
+
+        TextInput:
+            id: passw
+            hint_text: "Digite sua senha"
+            pos_hint: {"x": 0.18, "top": 0.4}
+            size_hint: 0.7, 0.06
+            multiline: False
+            password: True
+            font_size: 20
+
+        # Botões
+        Button:
+            text: "Já tem uma conta? Fazer login"
+            pos_hint: {"x": 0.18, "y": 0.07}
+            size_hint: 0.4, 0.1
+            font_size: 22
+            on_release:
+                root.manager.transition.direction = "left"
+                root.login()
+
+        Button:
+            text: "Criar"
+            pos_hint: {"x": 0.60, "y": 0.07}
+            size_hint: 0.28, 0.1
+            font_size: 22
+            on_release:
+                root.manager.transition.direction = "left"
+                root.submit()
+
+# Tela do usuário #
+<MainWindow>:
+    n: n
+    email: email
+    created: created
+
+    FloatLayout:
+        # Título
+        Label:
+            text: "Dados do usuário"
+            size_hint: 0.5, 0.2
+            pos_hint: {"center_x": 0.5, "top": 1}
+            halign: "center"
+            valign: "middle"
+            text_size: self.size
+            font_size: 30
+
+        Label:
+            id: n
+            pos_hint: {"x": 0.1, "top": 0.8}
+            size_hint: 0.8, 0.2
+            font_size: 22
+            halign: "left"
+            text_size: self.width, None
+
+        Label:
+            id: email
+            pos_hint: {"x": 0.1, "top": 0.7}
+            size_hint: 0.8, 0.2
+            font_size: 22
+            halign: "left"
+            text_size: self.width, None
+
+        Label:
+            id: created
+            pos_hint: {"x": 0.1, "top": 0.6}
+            size_hint: 0.8, 0.2
+            font_size: 18
+            halign: "left"
+            text_size: self.width, None
+
+        Button:
+            text: "Editar perfil"
+            pos_hint: {"x": 0.1, "y": 0.07}
+            size_hint: 0.28, 0.1
+            font_size: 22
+            on_release:
+                root.manager.transition.direction = "left"
+                app.root.current = "edit"
+
+        Button:
+            text: "Deletar usuário"
+            pos_hint: {"x": 0.40, "y": 0.07}
+            size_hint: 0.28, 0.1
+            font_size: 22
+            on_release:
+                root.deleteBtn()
+
+        Button:
+            text: "Sair"
+            pos_hint: {"x": 0.70, "y": 0.07}
+            size_hint: 0.20, 0.1
+            font_size: 22
+            on_release:
+                app.root.current = "login"
+                root.manager.transition.direction = "down"
+
+# Tela de editar perfil #
+<EditProfileWindow>:
+    namee: namee
+    email: email
+    old_password: old_pass
+    new_password: new_pass
+
+    FloatLayout:
+        # Título
+        Label:
+            text: "Editar Perfil"
+            size_hint: 0.5, 0.2
+            pos_hint: {"center_x": 0.5, "top": 1}
+            halign: "center"
+            valign: "middle"
+            text_size: self.size
+            font_size: 30
+
+        Label:
+            text: "Nome:"
+            size_hint: 0.5, 0.06
+            pos_hint: {"x": 0.1, "top": 0.8}
+            font_size: 22
+            halign: "left"
+            text_size: self.width, None
+
+        TextInput:
+            id: namee
+            size_hint: 0.6, 0.06
+            pos_hint: {"x": 0.3, "top": 0.8}
+            font_size: 20
+
+        Label:
+            text: "Email:"
+            size_hint: 0.5, 0.06
+            pos_hint: {"x": 0.1, "top": 0.68}
+            font_size: 22
+            halign: "left"
+            text_size: self.width, None
+
+        TextInput:
+            id: email
+            size_hint: 0.6, 0.06
+            pos_hint: {"x": 0.3, "top": 0.68}
+            font_size: 20
+
+        Label:
+            text: "Senha atual:"
+            size_hint: 0.5, 0.06
+            pos_hint: {"x": 0.1, "top": 0.56}
+            font_size: 22
+            halign: "left"
+            text_size: self.width, None
+
+        TextInput:
+            id: old_pass
+            hint_text: "Digite sua senha atual"
+            pos_hint: {"x": 0.3, "top": 0.56}
+            size_hint: 0.6, 0.06
+            font_size: 20
+            password: True
+
+        Label:
+            text: "Nova senha:"
+            size_hint: 0.5, 0.06
+            pos_hint: {"x": 0.1, "top": 0.44}
+            font_size: 22
+            halign: "left"
+            text_size: self.width, None
+
+        TextInput:
+            id: new_pass
+            hint_text: "Digite sua nova senha"
+            pos_hint: {"x": 0.3, "top": 0.44}
+            size_hint: 0.6, 0.06
+            font_size: 20
+            password: True
+
+        Button:
+            text: "Cancelar"
+            pos_hint: {"x": 0.1, "y": 0.1}
+            size_hint: 0.35, 0.1
+            font_size: 22
+            on_release: 
+                root.cancel()
+
+        Button:
+            text: "Salvar"
+            pos_hint: {"x": 0.55, "y": 0.1}
+            size_hint: 0.35, 0.1
+            font_size: 22
+            on_release: 
+                root.save_changes()
+                
+
